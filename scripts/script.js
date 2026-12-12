@@ -1,5 +1,5 @@
 addEventListener("DOMContentLoaded", async function () {
-  const response = await fetch("http://localhost:3000/api/songs");
+  const response = await fetch("https://backend-p1ym.onrender.com/api/songs");
   const songs = await response.json();
 
   let html = "";

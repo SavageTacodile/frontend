@@ -2,7 +2,9 @@ addEventListener("DOMContentLoaded", async function () {
   document.querySelector("#updateBtn").addEventListener("click", updateSong);
   const urlparam = new URLSearchParams(window.location.search);
   const songID = urlparam.get("id");
-  const response = await fetch("http://localhost:3000/api/songs/" + songID);
+  const response = await fetch(
+    "https://backend-p1ym.onrender.com/api/songs/" + songID,
+  );
   if (response.ok) {
     let song = await response.json();
     document.querySelector("#songId").value = song._id;
@@ -29,13 +31,16 @@ async function updateSong() {
       ? document.querySelector("#genre").value.split(",")
       : [],
   };
-  const response = await fetch("http://localhost:3000/api/songs/" + songID, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
+  const response = await fetch(
+    "https://backend-p1ym.onrender.com/api/songs/" + songID,
+    {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(song),
     },
-    body: JSON.stringify(song),
-  });
+  );
 
   if (response.ok) {
     alert("Updated song.");
