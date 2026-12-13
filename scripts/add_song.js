@@ -4,7 +4,6 @@ addEventListener("DOMContentLoaded", function () {
 
 async function addSong() {
   const song = {
-    _id: document.querySelector("#songId").value,
     title: document.querySelector("#title").value,
     artist: document.querySelector("#artist").value,
     releaseDate: document.querySelector("#released").value,
@@ -14,13 +13,16 @@ async function addSong() {
       : [],
   };
 
-  const response = await fetch("https://backend-p1ym.onrender.com/api/songs", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
+  const response = await fetch(
+    "https://song-backend-ycpr.onrender.com/api/songs",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(song),
     },
-    body: JSON.stringify(song),
-  });
+  );
 
   if (response.ok) {
     const results = await response.json();

@@ -18,7 +18,7 @@ addEventListener("DOMContentLoaded", async function () {
     
     <h3>Artist - ${song.artist} </h3>
     <h3>Popularity - ${song.popularity} </h3>
-    <h3>Release Date - ${song.releaseDate} </h3>
+    <h3>Release Date - ${song.releaseDate.substring(0, 10)} </h3>
   
   `;
   document.querySelector("div").innerHTML = html;
