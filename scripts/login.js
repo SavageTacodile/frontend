@@ -8,6 +8,8 @@ document
     login(username, password);
   });
 
+document.querySelector("#statusBtn").addEventListener("click", displayStatus);
+
 async function login(username, password) {
   const login_cred = {
     username,
@@ -43,21 +45,24 @@ async function login(username, password) {
 }
 
 async function displayStatus() {
-    const savedToken = localStorage.getItem("token");
+  const savedToken = localStorage.getItem("token");
 
-    const response = await fetch("https://song-backend-ycpr.onrender.com/api/status", {
-        headers: {"x-auth": savedToken},
-    });
+  const response = await fetch(
+    "https://song-backend-ycpr.onrender.com/api/status",
+    {
+      headers: { "x-auth": savedToken },
+    },
+  );
 
-    if (response.ok) {
-        const users = await response.json();
-        let html = "";
-        for (let user of users) {
-            html += `<li>${user.username} - ${user.status}</li>`;
-
-        }
-        document.querySelector("ul").innerHTML = html;
-    } else {
-        document.querySelector("#errorMsg").innerHTML = "Log in to see user status.";
+  if (response.ok) {
+    const users = await response.json();
+    let html = "";
+    for (let user of users) {
+      html += `<li>${user.username} - ${user.status}</li>`;
     }
+    document.querySelector("ul").innerHTML = html;
+  } else {
+    document.querySelector("#errorMsg").innerHTML =
+      "Log in to see user status.";
+  }
 }
