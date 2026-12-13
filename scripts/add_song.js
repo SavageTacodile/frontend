@@ -11,6 +11,7 @@ async function addSong() {
     genre: document.querySelector("#genre").value
       ? document.querySelector("#genre").value.split(",")
       : [],
+      username : localStorage.getItem("uname")
   };
 
   const response = await fetch(
