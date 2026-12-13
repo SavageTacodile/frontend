@@ -38,6 +38,26 @@ async function login(username, password) {
 
     window.location.replace("index.html");
   } else {
-    document.querySelector("errorMsg").innerHTML = "Bad username and Password";
+    document.querySelector("#errorMsg").innerHTML = "Bad username and Password";
   }
+}
+
+async function displayStatus() {
+    const savedToken = localStorage.getItem("token");
+
+    const response = await fetch("https://song-backend-ycpr.onrender.com/api/status", {
+        headers: {"x-auth": savedToken},
+    });
+
+    if (response.ok) {
+        const users = await response.json();
+        let html = "";
+        for (let user of users) {
+            html += `<li>${user.username} - ${user.status}</li>`;
+
+        }
+        document.querySelector("ul").innerHTML = html;
+    } else {
+        document.querySelector("#errorMsg").innerHTML = "Log in to see user status.";
+    }
 }
